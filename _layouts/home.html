@@ -40,7 +40,6 @@
   .store { display: flex; flex-direction: column; align-items: center; text-decoration: none; }
   .store img { height: 48px; width: auto; display: block; }
   a.store:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 10px; }
-  .soon { margin-top: 8px; color: var(--sub); font-size: 14px; }
   .qr { margin-top: 28px; background: var(--card); border-radius: 16px; padding: 12px; display: inline-block; box-shadow: 0 6px 22px rgba(1, 24, 76, .07); }
   .qr img { width: 112px; height: 112px; display: block; image-rendering: pixelated; }
   body.is-mobile .qr { display: none; }
@@ -61,10 +60,9 @@
     <a class="store" id="appstore" href="https://apps.apple.com/app/id6773479188">
       <img src="/badges/app-store-{{ page.lang }}.svg" alt="{{ page.app_store_alt }}">
     </a>
-    <div class="store" id="play">
+    <a class="store" id="play" href="https://play.google.com/store/apps/details?id=com.biblica.app">
       <img src="/badges/google-play-{{ page.lang }}.png" alt="{{ page.google_play_alt }}">
-      <span class="soon">{{ page.soon }}</span>
-    </div>
+    </a>
   </div>
 
   <div class="qr">
@@ -86,15 +84,8 @@
   var B = window.BIBLICA;
   document.getElementById("appstore").href = B.appStoreUrl;
   if (B.platform !== "desktop") document.body.classList.add("is-mobile");
-  if (B.playUrl) {
-    // Google Play ouvert : le badge devient un lien, sans « bientôt disponible ».
-    var play = document.getElementById("play");
-    var link = document.createElement("a");
-    link.className = "store";
-    link.href = B.playUrl;
-    link.appendChild(play.querySelector("img"));
-    play.parentNode.replaceChild(link, play);
-  }
+  // Lien Google Play avec la source de la visite (referrer), comme l'App Store.
+  if (B.playUrl) document.getElementById("play").href = B.playUrl;
 </script>
 </body>
 </html>

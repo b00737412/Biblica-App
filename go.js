@@ -1,5 +1,5 @@
 // Liens de biblica-app.com : chaque visiteur part tout de suite vers sa boutique
-// (iPhone, iPad -> App Store ; Android -> Google Play dès la sortie ; ordinateur ->
+// (iPhone, iPad -> App Store ; Android -> Google Play ; ordinateur ->
 // accueil dans sa langue, /fr/ ou /en/), et la visite est comptée avec sa source,
 // sans cookie ni adresse IP.
 //
@@ -15,8 +15,8 @@
   // Identifiant fournisseur (pt) d'App Store Connect : sans lui, Apple ne compte
   // pas les campagnes (ct). App Store Connect > Analytics > Acquisition > Campaigns.
   var APPLE_PT = "128954682";
-  // Le jour de la sortie Android : "com.biblica.app".
-  var GOOGLE_PLAY_ID = "";
+  // Biblica est sur Google Play depuis le 19 décembre 2026.
+  var GOOGLE_PLAY_ID = "com.biblica.app";
   var SUPABASE_URL = "https://dqntclfyjuxnivnuslps.supabase.co";
   // Clé publishable (publique par nature, la même que dans l'app) : elle ne permet
   // que d'ajouter une visite, pas de relire la table.
